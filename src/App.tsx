@@ -1,16 +1,23 @@
 import React from 'react'
-import JokeGenerator from './components/JokeGenerator'
+import { Routes, Route } from 'react-router-dom'
+import Home from './pages/Home'
+import AdminDashboard from './pages/admin/Dashboard'
+import Customers from './pages/admin/Customers'
+import JokePage from './pages/Joke'
+import AdminLayout from './layouts/AdminLayout'
 
 export default function App() {
   return (
-    <div className="app-root">
-      <header className="app-header">
-        <h1>Amina_Bobi — Random Joke Generator</h1>
-      </header>
-      <main className="app-main">
-        <JokeGenerator />
-      </main>
-      <footer className="app-footer">Built with ❤️ using JokeAPI (https://v2.jokeapi.dev)</footer>
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/joke" element={<JokePage />} />
+
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="customers" element={<Customers />} />
+      </Route>
+
+      <Route path="*" element={<Home />} />
+    </Routes>
   )
 }

@@ -1,3 +1,4 @@
+/* JokeGenerator component (moved) */
 import React, { useState } from 'react'
 
 type JokeApiResponse =
@@ -63,11 +64,11 @@ export default function JokeGenerator() {
   }
 
   return (
-    <div className="card" role="region" aria-live="polite">
-      <div className="controls">
-        <label>
+    <div role="region" aria-live="polite">
+      <div className="controls flex gap-3 flex-wrap">
+        <label className="flex flex-col text-sm text-gray-600">
           Category
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-2 p-2 border rounded">
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -76,30 +77,27 @@ export default function JokeGenerator() {
           </select>
         </label>
 
-        <label className="safe">
+        <label className="flex items-center gap-2 text-sm text-gray-600">
           <input type="checkbox" checked={safeMode} onChange={(e) => setSafeMode(e.target.checked)} /> Safe mode
         </label>
 
-        <button onClick={fetchJoke} disabled={loading}>
-          {loading ? 'Loading...' : 'Get Joke'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={fetchJoke} disabled={loading} className="bg-primary text-white px-3 py-2 rounded">
+            {loading ? 'Loading...' : 'Get Joke'}
+          </button>
 
-        <button
-          onClick={() => {
-            setJoke(null)
-            setError(null)
-          }}
-        >
-          Clear
-        </button>
+          <button onClick={() => { setJoke(null); setError(null); }} className="px-3 py-2 border rounded">
+            Clear
+          </button>
+        </div>
       </div>
 
-      <div className="output">
-        {error && <div className="error">Error: {error}</div>}
+      <div className="mt-4">
+        {error && <div className="text-red-600">Error: {error}</div>}
         {joke ? (
-          <pre className="joke">{joke}</pre>
+          <pre className="whitespace-pre-wrap text-lg">{joke}</pre>
         ) : (
-          !loading && <div className="hint">Click "Get Joke" to fetch a new joke.</div>
+          <div className="text-gray-600">Click "Get Joke" to fetch a new joke.</div>
         )}
       </div>
     </div>

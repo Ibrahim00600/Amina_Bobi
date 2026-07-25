@@ -1,19 +1,22 @@
-# Amina_Bobi - Random Joke Generator
+# Amina_Bobi - MicroFund Demo
 
-This is a minimal Vite + React + TypeScript demo that fetches random jokes from JokeAPI (https://v2.jokeapi.dev).
+This repository now contains a responsive Vite + React + TypeScript demo frontend. It includes:
 
-Getting started:
+- Public Home page
+- Admin layout with sidebar and top nav
+- Dashboard with KPI cards and a Chart.js chart
+- Customers list
+- Random Joke Generator demo (JokeAPI)
 
-1. Install dependencies
+Run locally:
 
-   npm install
+1. npm install
+2. npm run dev
 
-2. Run development server
+Deploying to Vercel:
 
-   npm run dev
+- Import the repository in Vercel. Vercel will auto-detect Vite.
+- Build command: npm run build
+- Output directory: dist
 
-3. Build for production
-
-   npm run build
-
-This commit was created and pushed by an automated assistant.
+Commit and push were completed programmatically by an assistant.
